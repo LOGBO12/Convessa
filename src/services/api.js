@@ -251,6 +251,35 @@ export const tenantsAPI = {
 };
 
 // ============================================================================
+// WEBHOOKS MULTI — CRUD complet
+// ============================================================================
+export const webhooksAPI = {
+  list: async () =>
+    fetchAPI('/tenants/me/webhooks', { method: 'GET', requiresAuth: true }),
+
+  create: async ({ name, url, events, active }) =>
+    fetchAPI('/tenants/me/webhooks', {
+      method: 'POST', requiresAuth: true,
+      body: JSON.stringify({ name, url, events: events?.length ? events : null, active }),
+    }),
+
+  update: async (webhookId, data) =>
+    fetchAPI(`/tenants/me/webhooks/${webhookId}`, {
+      method: 'PATCH', requiresAuth: true,
+      body: JSON.stringify(data),
+    }),
+
+  remove: async (webhookId) =>
+    fetchAPI(`/tenants/me/webhooks/${webhookId}`, { method: 'DELETE', requiresAuth: true }),
+
+  test: async (webhookId) =>
+    fetchAPI(`/tenants/me/webhooks/${webhookId}/test`, { method: 'POST', requiresAuth: true }),
+
+  getLogs: async (limit = 50) =>
+    fetchAPI(`/tenants/me/webhook/logs?limit=${limit}`, { method: 'GET', requiresAuth: true }),
+};
+
+// ============================================================================
 // TENANT SEND API — envoi via la clé API du tenant (pk_convessa_...)
 // C'est TOUJOURS le tenant (jamais l'admin) qui est l'émetteur ici.
 //
