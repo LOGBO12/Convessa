@@ -152,29 +152,159 @@ En cas d'échec, les champs `errorCode` et `errorMessage` sont présents.
 
 ### Webhook
 
-Si vous avez configuré une URL webhook sur votre session, Convessa envoie automatiquement une requête POST à cette URL :
+Convessa supporte **plusieurs webhooks** par compte. Chaque webhook peut écouter des événements spécifiques ou tous les événements.
+
+Configurez vos webhooks depuis votre dashboard → **Webhook**.
+
+#### Événements disponibles
+
+| Événement | Déclencheur |
+|---|---|
+| `message.sent` | Message confirmé envoyé par WhatsApp |
+| `message.failed` | Échec d'envoi du message |
+| `button.clicked` | Un contact a cliqué sur un bouton |
+| `tenant.connected` | Session WhatsApp connectée et clé API générée |
+
+#### Payload `message.sent`
 
 ```json
 {
   "event": "message.sent",
-  "messageId": "b7e1f3a2-...",
-  "tenantId": "...",
+  "messageId": "b7e1f3a2-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+  "tenantId": "votre-tenant-id",
   "to": "229xxxxxxxxx@s.whatsapp.net",
   "waMessageId": "3EB0xxxxxxxxxxxx"
 }
 ```
 
-En cas d'échec :
+#### Payload `message.failed`
 
 ```json
 {
   "event": "message.failed",
-  "messageId": "b7e1f3a2-...",
-  "tenantId": "...",
+  "messageId": "b7e1f3a2-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+  "tenantId": "votre-tenant-id",
   "to": "229xxxxxxxxx@s.whatsapp.net",
   "error": "Description de l'erreur"
 }
 ```
+
+#### Payload `button.clicked`
+
+```json
+{
+  "event": "button.clicked",
+  "tenantId": "votre-tenant-id",
+  "from": "229xxxxxxxxx@s.whatsapp.net",
+  "buttonId": "btn_confirm",
+  "buttonText": "Confirmer",
+  "messageId": "3EB0xxxxxxxxxxxx",
+  "timestamp": "2026-07-25T10:00:03.000Z"
+}
+```
+
+#### Headers envoyés par Convessa
+
+Chaque requête webhook contient ces headers :
+
+| Header | Description |
+|---|---|
+| `X-Convessa-Event` | Type d'événement (ex: `message.sent`) |
+| `X-Convessa-Signature` | Signature HMAC SHA-256 pour vérifier l'authenticité |
+| `X-Convessa-Delivery` | Timestamp Unix de l'envoi |
+| `User-Agent` | `Convessa-Webhook/2.0` |
+
+#### Vérifier la signature (recommandé)
+
+```javascript
+const crypto = require('crypto');
+
+function verifySignature(payload, signature, secret) {
+  const expected = crypto
+    .createHmac('sha256', secret)
+    .update(JSON.stringify(payload))
+    .digest('hex');
+  return crypto.timingSafeEqual(
+    Buffer.from(signature),
+    Buffer.from(expected)
+  );
+}
+
+// Dans votre handler Express :
+app.post('/webhook', (req, res) => {
+  const sig = req.headers['x-convessa-signature'];
+  if (!verifySignature(req.body, sig, process.env.WEBHOOK_SECRET)) {
+    return res.status(401).json({ error: 'Signature invalide' });
+  }
+  const { event, messageId, status } = req.body;
+  console.log(`Événement reçu : ${event} pour le message ${messageId}`);
+  res.sendStatus(200); // ← répondre 2xx en moins de 10 secondes
+});
+```
+
+#### Gérer les webhooks via l'API
+
+**Lister vos webhooks**
+
+```
+GET /api/v1/tenants/me/webhooks
+Authorization: Bearer {firebaseToken}
+```
+
+**Créer un webhook**
+
+```
+POST /api/v1/tenants/me/webhooks
+Authorization: Bearer {firebaseToken}
+```
+
+```json
+{
+  "name": "Mon app Zapier",
+  "url": "https://hooks.zapier.com/hooks/catch/xxx/yyy/",
+  "events": ["message.sent", "message.failed"],
+  "active": true
+}
+```
+
+Passez `"events": null` pour recevoir **tous les événements**.
+
+**Modifier un webhook**
+
+```
+PATCH /api/v1/tenants/me/webhooks/{webhookId}
+Authorization: Bearer {firebaseToken}
+```
+
+**Supprimer un webhook**
+
+```
+DELETE /api/v1/tenants/me/webhooks/{webhookId}
+Authorization: Bearer {firebaseToken}
+```
+
+**Tester un webhook**
+
+```
+POST /api/v1/tenants/me/webhooks/{webhookId}/test
+Authorization: Bearer {firebaseToken}
+```
+
+Envoie un payload de test `webhook.test` à l'URL configurée.
+
+**Historique des appels**
+
+```
+GET /api/v1/tenants/me/webhook/logs?limit=50
+Authorization: Bearer {firebaseToken}
+```
+
+#### Bonnes pratiques
+
+- Répondez toujours **HTTP 2xx** dans les **10 secondes** — sinon Convessa considère l'appel comme échoué.
+- Utilisez HTTPS pour sécuriser les données en transit.
+- Vérifiez la signature `X-Convessa-Signature` pour rejeter les requêtes non authentifiées.
+- Rendez votre endpoint **idempotent** — un même événement peut être reçu plusieurs fois en cas de retry.
 
 ### Socket.io
 
