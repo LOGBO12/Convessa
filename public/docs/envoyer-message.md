@@ -56,6 +56,134 @@ Utilisez le `groupId` (UUID retourné par `POST /api/v1/groups`) à la place d'u
 }
 ```
 
+## Messages avec boutons d'action
+
+Les messages interactifs permettent d'afficher jusqu'à **3 boutons cliquables** sous votre message. Quand un contact clique un bouton, vous recevez un événement `button.clicked` via webhook.
+
+```
+POST /api/v1/send
+X-Api-Key: pk_convessa_...
+```
+
+```json
+{
+  "to": "229xxxxxxxxx",
+  "buttons": {
+    "body": "Votre commande #1234 est prête. Que souhaitez-vous faire ?",
+    "footer": "Service client Convessa",
+    "buttons": [
+      { "id": "confirm", "text": "✅ Confirmer la livraison" },
+      { "id": "reschedule", "text": "📅 Reprogrammer" },
+      { "id": "cancel", "text": "❌ Annuler" }
+    ]
+  }
+}
+```
+
+### Paramètres de l'objet `buttons`
+
+| Champ | Type | Requis | Description |
+|---|---|---|---|
+| `body` | string | Oui | Texte principal du message (max 1024 caractères) |
+| `footer` | string | Non | Texte secondaire en bas du message (max 60 caractères) |
+| `buttons` | array | Oui | Liste des boutons (1 à 3 maximum) |
+| `buttons[].id` | string | Oui | Identifiant unique du bouton (retourné dans le webhook) |
+| `buttons[].text` | string | Oui | Texte affiché sur le bouton (max 20 caractères) |
+
+> **Important** — Maximum **3 boutons** par message. Limite imposée par WhatsApp.
+
+### Réponse
+
+```json
+{
+  "success": true,
+  "status": "queued",
+  "messageId": "b7e1f3a2-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+}
+```
+
+### Recevoir les clics via webhook
+
+Quand un contact clique sur un bouton, Convessa envoie un événement `button.clicked` à vos webhooks configurés avec l'événement `button.clicked` activé :
+
+```json
+{
+  "event": "button.clicked",
+  "tenantId": "votre-tenant-id",
+  "from": "229xxxxxxxxx@s.whatsapp.net",
+  "buttonId": "confirm",
+  "buttonText": "✅ Confirmer la livraison",
+  "messageId": "3EB0xxxxxxxxxxxx",
+  "timestamp": "2026-07-25T10:05:00.000Z"
+}
+```
+
+Utilisez `buttonId` pour identifier quelle action déclencher dans votre application.
+
+### Exemple complet Node.js
+
+```javascript
+// 1. Envoyer un message avec boutons
+const response = await fetch('https://convessa.epac-uac-optica-chapter.bj/api/v1/send', {
+  method: 'POST',
+  headers: {
+    'X-Api-Key': 'pk_convessa_votre_cle',
+    'Content-Type': 'application/json',
+  },
+  body: JSON.stringify({
+    to: '22990000000',
+    buttons: {
+      body: 'Confirmez-vous votre rendez-vous de demain à 10h ?',
+      footer: 'Répondez en cliquant sur un bouton',
+      buttons: [
+        { id: 'oui', text: '✅ Oui, confirmé' },
+        { id: 'non', text: '❌ Non, annuler' },
+      ],
+    },
+  }),
+});
+const { messageId } = await response.json();
+
+// 2. Recevoir la réponse dans votre webhook
+app.post('/webhook', (req, res) => {
+  const { event, buttonId, from } = req.body;
+  if (event === 'button.clicked') {
+    if (buttonId === 'oui') {
+      console.log(`${from} a confirmé son rendez-vous`);
+      // → Envoyer un message de confirmation
+    } else if (buttonId === 'non') {
+      console.log(`${from} a annulé son rendez-vous`);
+      // → Annuler dans votre système
+    }
+  }
+  res.sendStatus(200);
+});
+```
+
+### Exemple Python
+
+```python
+import requests
+
+response = requests.post(
+    'https://convessa.epac-uac-optica-chapter.bj/api/v1/send',
+    headers={'X-Api-Key': 'pk_convessa_votre_cle'},
+    json={
+        'to': '22990000000',
+        'buttons': {
+            'body': 'Évaluez notre service',
+            'footer': 'Votre avis compte',
+            'buttons': [
+                {'id': 'excellent', 'text': '⭐⭐⭐ Excellent'},
+                {'id': 'moyen',     'text': '⭐⭐ Moyen'},
+                {'id': 'mauvais',   'text': '⭐ À améliorer'},
+            ],
+        },
+    },
+)
+print(response.json())
+```
+
 ## Envoi avec média
 
 Ajoutez l'objet `media` à votre requête. Vous pouvez combiner texte et média.
