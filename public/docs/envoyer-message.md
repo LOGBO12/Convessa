@@ -90,7 +90,7 @@ X-Api-Key: pk_convessa_...
 | `buttons[].id` | string | Oui | Identifiant unique du bouton (retourné dans le webhook) |
 | `buttons[].text` | string | Oui | Texte affiché sur le bouton (max 20 caractères) |
 
-> **Important** — Maximum **3 boutons** par message. Limite imposée par WhatsApp.
+> **Important** - Maximum **3 boutons** par message. Limite imposée par WhatsApp.
 
 ### Réponse
 
@@ -429,10 +429,10 @@ Authorization: Bearer {firebaseToken}
 
 #### Bonnes pratiques
 
-- Répondez toujours **HTTP 2xx** dans les **10 secondes** — sinon Convessa considère l'appel comme échoué.
+- Répondez toujours **HTTP 2xx** dans les **10 secondes** - sinon Convessa considère l'appel comme échoué.
 - Utilisez HTTPS pour sécuriser les données en transit.
 - Vérifiez la signature `X-Convessa-Signature` pour rejeter les requêtes non authentifiées.
-- Rendez votre endpoint **idempotent** — un même événement peut être reçu plusieurs fois en cas de retry.
+- Rendez votre endpoint **idempotent** - un même événement peut être reçu plusieurs fois en cas de retry.
 
 ### Socket.io
 
