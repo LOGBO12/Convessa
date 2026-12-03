@@ -496,14 +496,15 @@ const Dashboard = () => {
                 </button>
 
                 {[
-                  { icon: FileText, label: t('dashboardPage.apiDocs'), onClick: () => navigate('/docs') },
-                  { icon: Clock, label: t('dashboardPage.historyLogs'), onClick: undefined },
-                  { icon: Bell, label: t('dashboardPage.configureWebhook'), onClick: undefined },
-                ].map(({ icon: Icon, label, onClick }) => (
+                  { icon: FileText, label: t('dashboardPage.apiDocs'),         onClick: () => navigate('/docs'),         active: true },
+                  { icon: Clock,    label: t('dashboardPage.historyLogs'),      onClick: () => navigate('/send-message'), active: true },
+                  { icon: Bell,     label: t('dashboardPage.configureWebhook'), onClick: () => navigate('/sessions'),     active: true },
+                ].map(({ icon: Icon, label, onClick, active }) => (
                   <button
                     key={label}
                     onClick={onClick}
-                    className="group w-full text-left px-4 py-3 rounded-lg border border-gray-200 hover:border-green-600 hover:bg-green-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-600 transition-colors flex items-center justify-between"
+                    disabled={!active}
+                    className="group w-full text-left px-4 py-3 rounded-lg border border-gray-200 hover:border-green-600 hover:bg-green-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-600 transition-colors flex items-center justify-between disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:border-gray-200 disabled:hover:bg-white"
                   >
                     <span className="flex items-center gap-3">
                       <Icon size={17} className="text-gray-500 group-hover:text-whatsapp-dark" />
@@ -521,4 +522,4 @@ const Dashboard = () => {
   );
 };
 
-export default Dashboard;
+export default Dashboard;
