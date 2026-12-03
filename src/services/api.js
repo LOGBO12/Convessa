@@ -207,6 +207,37 @@ export const tenantsAPI = {
       body: JSON.stringify({ referralCode: referralCode || undefined }),
     });
   },
+
+  /**
+   * Récupérer l'historique des messages envoyés (logs).
+   */
+  getLogs: async (limit = 50) => {
+    return fetchAPI(`/tenants/me/logs?limit=${limit}`, {
+      method: 'GET',
+      requiresAuth: true,
+    });
+  },
+
+  /**
+   * Tester l'URL du webhook configurée.
+   */
+  testWebhook: async () => {
+    return fetchAPI('/tenants/me/webhook/test', {
+      method: 'POST',
+      requiresAuth: true,
+    });
+  },
+
+  /**
+   * Mettre à jour l'URL du webhook (null pour désactiver).
+   */
+  updateWebhook: async (webhookUrl) => {
+    return fetchAPI('/tenants/me', {
+      method: 'PATCH',
+      requiresAuth: true,
+      body: JSON.stringify({ webhookUrl }),
+    });
+  },
 };
 
 // ============================================================================

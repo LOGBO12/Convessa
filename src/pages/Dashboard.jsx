@@ -496,9 +496,9 @@ const Dashboard = () => {
                 </button>
 
                 {[
-                  { icon: FileText, label: t('dashboardPage.apiDocs'),         onClick: () => navigate('/docs'),         active: true },
-                  { icon: Clock,    label: t('dashboardPage.historyLogs'),      onClick: () => navigate('/send-message'), active: true },
-                  { icon: Bell,     label: t('dashboardPage.configureWebhook'), onClick: () => navigate('/sessions'),     active: true },
+                  { icon: FileText, label: t('dashboardPage.apiDocs'),         onClick: () => navigate('/docs'),    active: true },
+                  { icon: Clock,    label: t('dashboardPage.historyLogs'),      onClick: () => navigate('/logs'),    active: true },
+                  { icon: Bell,     label: t('dashboardPage.configureWebhook'), onClick: () => navigate('/webhook'), active: true },
                 ].map(({ icon: Icon, label, onClick, active }) => (
                   <button
                     key={label}

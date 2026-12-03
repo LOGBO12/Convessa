@@ -18,6 +18,8 @@ import FAQ from './pages/FAQ';
 import Pricing from './pages/Pricing';
 import PaymentCallback from './pages/PaymentCallback';
 import Contact from './pages/Contact';
+import Logs from './pages/Logs';
+import Webhook from './pages/Webhook';
 
 function App() {
   return (
@@ -126,6 +128,42 @@ function App() {
 
           {/* Callback paiement FedaPay */}
           <Route path="/payment/callback" element={<PaymentCallback />} />
+
+          {/* Logs — historique des messages */}
+          <Route
+            path="/logs"
+            element={
+              <ProtectedRoute>
+                <>
+                  <Navbar />
+                  <div className="pt-16 min-h-screen bg-gray-50 flex-grow">
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                      <Logs />
+                    </div>
+                  </div>
+                  <Footer />
+                </>
+              </ProtectedRoute>
+            }
+          />
+
+          {/* Webhook — configuration */}
+          <Route
+            path="/webhook"
+            element={
+              <ProtectedRoute>
+                <>
+                  <Navbar />
+                  <div className="pt-16 min-h-screen bg-gray-50 flex-grow">
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                      <Webhook />
+                    </div>
+                  </div>
+                  <Footer />
+                </>
+              </ProtectedRoute>
+            }
+          />
 
           {/* Contact */}
           <Route
