@@ -2,7 +2,7 @@
  * Service API pour communiquer avec le backend WhatsApp Service
  * Utilise des chemins relatifs pour passer par le proxy Vite en dev.
  *
- * IMPORTANT — Aucune clé admin (Bridge API Key) ne doit jamais exister dans ce
+ * IMPORTANT - Aucune clé admin (Bridge API Key) ne doit jamais exister dans ce
  * fichier ni dans le bundle frontend. Le frontend tenant s'authentifie
  * uniquement avec le token Firebase (Authorization: Bearer <idToken>) pour
  * tout ce qui concerne sa propre session, et avec sa clé API tenant
@@ -135,7 +135,7 @@ export const authAPI = {
 };
 
 // ============================================================================
-// TENANTS — SELF-SERVICE (chaque tenant gère UNIQUEMENT sa propre session)
+// TENANTS - SELF-SERVICE (chaque tenant gère UNIQUEMENT sa propre session)
 // Authentification : token Firebase (Authorization: Bearer <idToken>)
 // Aucune de ces routes n'accepte ni ne nécessite d'ID de tenant : le backend
 // résout systématiquement "moi" à partir du token vérifié.
@@ -251,7 +251,7 @@ export const tenantsAPI = {
 };
 
 // ============================================================================
-// WEBHOOKS MULTI — CRUD complet
+// WEBHOOKS MULTI - CRUD complet
 // ============================================================================
 export const webhooksAPI = {
   list: async () =>
@@ -280,10 +280,10 @@ export const webhooksAPI = {
 };
 
 // ============================================================================
-// TENANT SEND API — envoi via la clé API du tenant (pk_convessa_...)
+// TENANT SEND API - envoi via la clé API du tenant (pk_convessa_...)
 // C'est TOUJOURS le tenant (jamais l'admin) qui est l'émetteur ici.
 //
-// IMPORTANT — sendAsUser() répond dès que le backend a ACCEPTÉ le message
+// IMPORTANT - sendAsUser() répond dès que le backend a ACCEPTÉ le message
 // (statut "queued"), pas quand il est réellement délivré. Le statut final
 // (sent/failed) arrive séparément via l'événement Socket.io `message_status`
 // (voir services/socket.js → onMessageStatus) ou en interrogeant getStatus().
@@ -294,7 +294,7 @@ export const tenantSendAPI = {
   /**
    * Envoyer un message en utilisant la clé API WhatsApp du tenant connecté.
    * `to` : numéro, tableau de numéros (broadcast), ou groupId (voir groupsAPI).
-   * Retourne { messageId, status:'queued', ... } — pas le statut final.
+   * Retourne { messageId, status:'queued', ... } - pas le statut final.
    */
   sendAsUser: async ({ to, message, media, tenantApiKey }) => {
     return fetchWithTenantKey('/send', tenantApiKey, {
@@ -311,7 +311,7 @@ export const tenantSendAPI = {
   },
 
   /**
-   * Statut à jour d'un message précis (complément du Socket.io — utile après
+   * Statut à jour d'un message précis (complément du Socket.io - utile après
    * un rechargement de page ou si le socket a raté l'événement).
    */
   getStatus: async (messageId, tenantApiKey) => {
@@ -327,7 +327,7 @@ export const tenantSendAPI = {
 };
 
 // ============================================================================
-// GROUPS API — création et gestion des groupes WhatsApp du tenant
+// GROUPS API - création et gestion des groupes WhatsApp du tenant
 // ============================================================================
 
 export const groupsAPI = {
@@ -363,7 +363,7 @@ export const groupsAPI = {
 };
 
 // ============================================================================
-// PLANS — page publique (Tarifs / Pricing)
+// PLANS - page publique (Tarifs / Pricing)
 // Aucune authentification requise.
 // ============================================================================
 
@@ -379,7 +379,7 @@ export const plansAPI = {
 };
 
 // ============================================================================
-// CONTACT — formulaire de contact
+// CONTACT - formulaire de contact
 // ============================================================================
 
 export const contactAPI = {
@@ -390,7 +390,7 @@ export const contactAPI = {
 };
 
 // ============================================================================
-// COMMUNITY — rejoindre la communauté Convessa
+// COMMUNITY - rejoindre la communauté Convessa
 // ============================================================================
 
 export const communityAPI = {
@@ -401,11 +401,11 @@ export const communityAPI = {
 };
 
 // ============================================================================
-// PAYMENTS — initiation et suivi des paiements d'abonnement
+// PAYMENTS - initiation et suivi des paiements d'abonnement
 // ============================================================================
 
 // ============================================================================
-// PAYMENTS — initiation et suivi des paiements d'abonnement
+// PAYMENTS - initiation et suivi des paiements d'abonnement
 // ============================================================================
 
 export const paymentsAPI = {
@@ -446,7 +446,7 @@ export const paymentsAPI = {
 };
 
 // ============================================================================
-// localStorage helpers — clé API tenant par utilisateur Firebase
+// localStorage helpers - clé API tenant par utilisateur Firebase
 // ============================================================================
 
 export function saveTenantApiKey(userUid, apiKey) {

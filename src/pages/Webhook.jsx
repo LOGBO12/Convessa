@@ -38,7 +38,7 @@ function StatusBadge({ status }) {
 }
 
 function fmt(d) {
-  if (!d) return '—';
+  if (!d) return '-';
   return new Date(d).toLocaleString('fr', { day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' });
 }
 
@@ -345,7 +345,7 @@ export default function Webhook() {
             >
               {res.ok ? <CheckCircle size={15} className="mt-0.5 shrink-0" /> : <XCircle size={15} className="mt-0.5 shrink-0" />}
               <div className="flex-1">
-                <p className="font-medium">{wh?.name} — {res.ok ? '✅ Webhook fonctionnel' : '❌ Échec'}</p>
+                <p className="font-medium">{wh?.name} - {res.ok ? '✅ Webhook fonctionnel' : '❌ Échec'}</p>
                 <p className="text-xs opacity-80">{res.message}</p>
               </div>
               <button onClick={() => setTestResults(prev => { const n = {...prev}; delete n[id]; return n; })}><X size={14} /></button>
@@ -409,7 +409,7 @@ export default function Webhook() {
             { label: 'Total appels',  value: logs.length, color: 'text-gray-900' },
             { label: 'Succès',        value: counts.success ?? 0, color: 'text-green-700' },
             { label: 'Échoués',       value: (counts.failed ?? 0) + (counts.timeout ?? 0), color: 'text-red-700' },
-            { label: 'Taux succès',   value: logs.length ? `${Math.round((counts.success ?? 0) / logs.length * 100)}%` : '—',
+            { label: 'Taux succès',   value: logs.length ? `${Math.round((counts.success ?? 0) / logs.length * 100)}%` : '-',
               color: ((counts.success ?? 0) / logs.length) >= 0.8 ? 'text-green-700' : 'text-red-700' },
           ].map(({ label, value, color }) => (
             <div key={label} className="bg-white rounded-xl border border-gray-200 p-4">
@@ -478,14 +478,14 @@ export default function Webhook() {
                   <div className="sm:col-span-1">
                     {log.statusCode
                       ? <span className={`text-xs font-mono font-semibold ${log.statusCode < 300 ? 'text-green-700' : 'text-red-700'}`}>{log.statusCode}</span>
-                      : <span className="text-xs text-gray-400">—</span>}
+                      : <span className="text-xs text-gray-400">-</span>}
                   </div>
                   <div className="sm:col-span-1">
                     {log.durationMs != null
                       ? <span className={`text-xs font-medium ${log.durationMs < 500 ? 'text-green-700' : log.durationMs < 2000 ? 'text-yellow-700' : 'text-red-700'}`}>
                           {log.durationMs < 1000 ? `${log.durationMs}ms` : `${(log.durationMs/1000).toFixed(1)}s`}
                         </span>
-                      : <span className="text-xs text-gray-400">—</span>}
+                      : <span className="text-xs text-gray-400">-</span>}
                   </div>
                   <div className="sm:col-span-2"><p className="text-xs text-gray-500">{fmt(log.createdAt)}</p></div>
                 </motion.div>
