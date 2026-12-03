@@ -51,13 +51,13 @@ const Sessions = () => {
   const [apiKeyModalCopied, setApiKeyModalCopied] = useState(false);
   const [errorFromSocket, setErrorFromSocket] = useState('');
 
-  // Modal communauté — affiché après fermeture du modal clé API
+  // Modal communauté - affiché après fermeture du modal clé API
   const [communityModal, setCommunityModal] = useState(false);
   const [communityForm, setCommunityForm] = useState({ firstName: '', lastName: '', phone: '' });
   const [communitySubmitting, setCommunitySubmitting] = useState(false);
   const [communityDone, setCommunityDone] = useState(false);
 
-  // Modal "code de parrainage" — affiché juste après le scan réussi du QR,
+  // Modal "code de parrainage" - affiché juste après le scan réussi du QR,
   // avant la génération de la clé API.
   const [activationModal, setActivationModal] = useState(false);
   const [hasReferralCode, setHasReferralCode] = useState(null); // true | false | null (pas encore choisi)
@@ -107,7 +107,7 @@ const Sessions = () => {
     }
   };
 
-  // Polling HTTP de fallback — utilisé quand le socket ne répond pas
+  // Polling HTTP de fallback - utilisé quand le socket ne répond pas
   // (alwaysdata mutualisé bloque souvent les WebSockets persistants)
   const startStatusPolling = () => {
     if (statusPollRef.current) return; // déjà actif
@@ -147,7 +147,7 @@ const Sessions = () => {
       console.log('[Socket] tenant_connected', data);
       const currentId = activeTenantIdRef.current;
       if (!currentId || data.tenantId === currentId) {
-        stopStatusPolling(); // socket a répondu — plus besoin du polling HTTP
+        stopStatusPolling(); // socket a répondu - plus besoin du polling HTTP
         setShowQRModal(false);
         setPollingStatus(false);
 
@@ -176,7 +176,7 @@ const Sessions = () => {
           // Proposer la communauté 3s après l'affichage de la clé
           setTimeout(() => {
             const phone = userSession?.phone ?? '';
-            setCommunityForm(prev => ({ ...prev, phone: phone && phone !== '—' ? phone : '' }));
+            setCommunityForm(prev => ({ ...prev, phone: phone && phone !== '-' ? phone : '' }));
             setCommunityModal(true);
           }, 3000);
         } else {
@@ -216,12 +216,12 @@ const Sessions = () => {
       unsubError();
       stopQrPolling();
       stopStatusPolling();
-      // Ne pas déconnecter le socket ici — il est partagé
+      // Ne pas déconnecter le socket ici - il est partagé
     };
   }, []); // ← dépendances vides : listeners créés une seule fois, la ref se met à jour en dehors
 
   /**
-   * Crée SA session et lance directement le scan — plus aucune saisie de
+   * Crée SA session et lance directement le scan - plus aucune saisie de
    * numéro : le vrai numéro WhatsApp est déduit automatiquement du compte
    * scanné (le backend le déduit du JID Baileys après connexion).
    *
@@ -259,7 +259,7 @@ const Sessions = () => {
     }
   };
 
-  // Récupère MON QR code (self-service — jamais de tenantId dans l'appel :
+  // Récupère MON QR code (self-service - jamais de tenantId dans l'appel :
   // le backend résout "moi" depuis le token Firebase).
   // Si le QR n'est pas encore dispo (Baileys pas encore prêt), on réessaie
   // toutes les 2s jusqu'à l'obtenir ou jusqu'à 30s max.
@@ -295,11 +295,11 @@ const Sessions = () => {
         return;
       }
 
-      // QR pas encore prêt (Baileys initialise) — réessayer dans 2s
+      // QR pas encore prêt (Baileys initialise) - réessayer dans 2s
       if (attempt < MAX_ATTEMPTS) {
         qrPollTimerRef.current = setTimeout(() => handleShowQR(attempt + 1), 2000);
       } else {
-        // Timeout — on arrête le spinner, l'utilisateur peut cliquer "Réessayer"
+        // Timeout - on arrête le spinner, l'utilisateur peut cliquer "Réessayer"
         setQrLoading(false);
         setPollingStatus(false);
       }
@@ -365,7 +365,7 @@ const Sessions = () => {
       if (err.code === 'INVALID_REFERRAL_CODE') {
         setActivationError(t('sessionsPage.invalidReferralCode'));
       } else if (err.code === 'ALREADY_ACTIVATED') {
-        // Déjà activée entre-temps (ex: double clic) — on ferme simplement le modal.
+        // Déjà activée entre-temps (ex: double clic) - on ferme simplement le modal.
         setActivationModal(false);
         await refreshSession();
       } else {
@@ -382,7 +382,7 @@ const Sessions = () => {
     if (!communityDone) {
       setTimeout(() => {
         // Pré-remplir le téléphone depuis la session si disponible
-        const sessionPhone = userSession?.phone && userSession.phone !== '—' ? userSession.phone : '';
+        const sessionPhone = userSession?.phone && userSession.phone !== '-' ? userSession.phone : '';
         setCommunityForm({ firstName: '', lastName: '', phone: sessionPhone });
         setCommunityModal(true);
       }, 400);
@@ -540,7 +540,7 @@ const Sessions = () => {
                       {userSession.name || t('sessionsPage.defaultSessionName')}
                     </h3>
                     <p className="text-gray-600">
-                      {userSession.phone && userSession.phone !== '—' ? userSession.phone : t('sessionsPage.numberPendingScan')}
+                      {userSession.phone && userSession.phone !== '-' ? userSession.phone : t('sessionsPage.numberPendingScan')}
                     </p>
                   </div>
                 </div>
@@ -746,7 +746,7 @@ const Sessions = () => {
         )}
       </AnimatePresence>
 
-      {/* Modal code de parrainage — affiché juste après le scan QR réussi,
+      {/* Modal code de parrainage - affiché juste après le scan QR réussi,
           avant la génération de la clé API */}
       <AnimatePresence>
         {activationModal && (
@@ -852,7 +852,7 @@ const Sessions = () => {
         )}
       </AnimatePresence>
 
-      {/* Modal clé API — affiché après connexion WhatsApp réussie */}
+      {/* Modal clé API - affiché après connexion WhatsApp réussie */}
       <AnimatePresence>
         {apiKeyModal && (
           <motion.div
@@ -971,7 +971,7 @@ const Sessions = () => {
         )}
       </AnimatePresence>
 
-      {/* Modal communauté — affiché après fermeture du modal clé API */}
+      {/* Modal communauté - affiché après fermeture du modal clé API */}
       <AnimatePresence>
         {communityModal && (
           <motion.div

@@ -26,7 +26,7 @@ Chaque compte dispose d'un quota de messages inclus selon le plan souscrit.
 2. Accédez à l'onglet **Sessions** ou **Mon Compte**.
 3. Vous y trouvez l'indicateur de vos **messages envoyés** et **messages restants** sur la période en cours.
 
-Astuce : l'assistant IA du chatbot peut aussi vous indiquer votre quota restant en temps réel — il suffit de lui poser la question directement.
+Astuce : l'assistant IA du chatbot peut aussi vous indiquer votre quota restant en temps réel - il suffit de lui poser la question directement.
 
 ### Que se passe-t-il en cas de quota dépassé ?
 
@@ -38,7 +38,7 @@ Pour recharger vos messages, rendez-vous dans la section **Tarifs & Abonnement**
 
 ## Modes de paiement
 
-Les modes de paiement acceptés sont affichés lors du processus de souscription dans l'application. Votre abonnement est activé immédiatement après confirmation du paiement — aucune intervention manuelle n'est nécessaire.
+Les modes de paiement acceptés sont affichés lors du processus de souscription dans l'application. Votre abonnement est activé immédiatement après confirmation du paiement - aucune intervention manuelle n'est nécessaire.
 
 ---
 

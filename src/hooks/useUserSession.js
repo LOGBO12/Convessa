@@ -1,5 +1,5 @@
 /**
- * useUserSession — wrapper qui utilise le SessionContext partagé.
+ * useUserSession - wrapper qui utilise le SessionContext partagé.
  * Un seul appel API pour toute l'application, état cohérent entre toutes les pages.
  */
 import { useSession } from '../contexts/SessionContext';

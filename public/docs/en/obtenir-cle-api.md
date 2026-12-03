@@ -44,7 +44,7 @@ The API key is tied to your active subscription. Depending on the plan chosen, i
 
 ## Renewing or revoking
 
-- **Renew**: subscribe to a new plan from the **Pricing** section — a new key is assigned to you immediately.
+- **Renew**: subscribe to a new plan from the **Pricing** section - a new key is assigned to you immediately.
 - **Revoke**: from the **Sessions** section, disconnect your session. This immediately invalidates the associated key.
 
 If you suspect a compromise, disconnect your session without delay.

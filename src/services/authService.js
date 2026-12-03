@@ -16,7 +16,7 @@ import { getCachedMachineHash } from './deviceFingerprint';
 import i18n from '../i18n/i18n';
 
 // ---------------------------------------------------------------------------
-// Base URL — pointe vers le backend production si VITE_API_BASE_URL est défini,
+// Base URL - pointe vers le backend production si VITE_API_BASE_URL est défini,
 // sinon utilise le proxy Vite en dev local.
 // ---------------------------------------------------------------------------
 const API_BASE = import.meta.env.VITE_API_BASE_URL

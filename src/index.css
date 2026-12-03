@@ -169,7 +169,7 @@ html {
   animation: shimmer 3s infinite;
 }
 
-/* Chatbot tooltip notification — animation d'entrée */
+/* Chatbot tooltip notification - animation d'entrée */
 @keyframes chatTooltipIn {
   from {
     opacity: 0;

@@ -30,7 +30,7 @@ function StatusBadge({ status }) {
 }
 
 function formatDate(dateStr, lang) {
-  if (!dateStr) return '—';
+  if (!dateStr) return '-';
   return new Date(dateStr).toLocaleString(lang, {
     day: '2-digit', month: 'short', year: 'numeric',
     hour: '2-digit', minute: '2-digit',
@@ -231,7 +231,7 @@ export default function Logs() {
                           <span className="capitalize">{msg.mediaType}</span>
                         </span>
                       ) : (
-                        <span className="text-sm text-gray-400 italic">—</span>
+                        <span className="text-sm text-gray-400 italic">-</span>
                       )}
                     </div>
 

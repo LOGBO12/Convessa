@@ -17,7 +17,7 @@ Retrouvez ici les réponses aux questions les plus fréquemment posées et les s
 
 - Votre smartphone doit rester connecté à un réseau internet stable (Wi-Fi ou 4G/5G). Convessa s'appuie sur la technologie officielle d'appareils liés de WhatsApp.
 - Sur Android, désactivez l'optimisation de la batterie pour WhatsApp afin d'éviter que le système ferme l'application en arrière-plan.
-- Ne déconnectez jamais la session **Convessa / Appareil lié** depuis l'application mobile WhatsApp — gérez toujours la connexion depuis l'onglet **Sessions** de votre tableau de bord.
+- Ne déconnectez jamais la session **Convessa / Appareil lié** depuis l'application mobile WhatsApp - gérez toujours la connexion depuis l'onglet **Sessions** de votre tableau de bord.
 
 ### Où se trouve ma clé API ?
 
@@ -53,7 +53,7 @@ Oui. CONVESSA fonctionne aussi bien avec un compte WhatsApp classique qu'avec Wh
 
 ### Le destinataire ne reçoit pas les messages
 
-- Assurez-vous que le numéro est saisi au format international sans espace ni `+` — exemples : `33612345678` (France), `2250700000000` (Côte d'Ivoire), `22961000000` (Bénin).
+- Assurez-vous que le numéro est saisi au format international sans espace ni `+` - exemples : `33612345678` (France), `2250700000000` (Côte d'Ivoire), `22961000000` (Bénin).
 - Vérifiez que le destinataire possède un compte WhatsApp actif sur ce numéro.
 
 ---

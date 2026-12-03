@@ -65,10 +65,10 @@ Checks the session state and returns the media limits.
   "connected": true,
   "connectedAt": "2026-07-20T10:00:00.000Z",
   "mediaLimits": {
-    "image":    "JPEG, PNG — 5 MB max",
-    "video":    "MP4 H.264/AAC — 16 MB max",
-    "audio":    "MP3, M4A, OGG/Opus — 16 MB max",
-    "document": "PDF, Word, Excel, ZIP, TXT — 100 MB max"
+    "image":    "JPEG, PNG - 5 MB max",
+    "video":    "MP4 H.264/AAC - 16 MB max",
+    "audio":    "MP3, M4A, OGG/Opus - 16 MB max",
+    "document": "PDF, Word, Excel, ZIP, TXT - 100 MB max"
   }
 }
 ```

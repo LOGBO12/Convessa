@@ -16,7 +16,7 @@ Sin SDK propietario que instalar. Un encabezado, un endpoint, un JSON.
 
 Cada cuenta de Convessa está vinculada a un número de WhatsApp que conectas escaneando un código QR desde tu panel de control. Este número se convierte en el remitente de todos tus mensajes. Tu clave API identifica esta sesión de forma única.
 
-Todos los endpoints de envío usan el encabezado `X-Api-Key`. El remitente se deduce automáticamente de tu clave — no necesitas especificarlo.
+Todos los endpoints de envío usan el encabezado `X-Api-Key`. El remitente se deduce automáticamente de tu clave - no necesitas especificarlo.
 
 ## Antes de empezar
 

@@ -57,7 +57,7 @@ const SendMessage = () => {
   // Mode "contact"
   const [phoneValue, setPhoneValue] = useState('');
 
-  // Mode "multiple" — liste de PhoneInput (un par destinataire)
+  // Mode "multiple" - liste de PhoneInput (un par destinataire)
   const [multiplePhones, setMultiplePhones] = useState(['']);
 
   // Mode "group"
@@ -98,7 +98,7 @@ const SendMessage = () => {
     if (recipientMode === 'group') loadGroups();
   }, [recipientMode, loadGroups]);
 
-  // ── Écoute Socket.io — statut final réel de chaque message envoyé ──────────
+  // ── Écoute Socket.io - statut final réel de chaque message envoyé ──────────
   // C'est la SEULE source de vérité pour savoir si un message est parti :
   // la réponse HTTP de /send n'est qu'un accusé "reçu et en cours".
   useEffect(() => {
@@ -179,7 +179,7 @@ const SendMessage = () => {
       setNewGroupName('');
       setNewGroupParticipants(['']);
       if (res.invitedByLink > 0) {
-        setError(''); // pas une erreur — informatif seulement
+        setError(''); // pas une erreur - informatif seulement
       }
     } catch (err) {
       setError(err.message || t('sendMessagePage.createGroupError'));
@@ -254,7 +254,7 @@ const SendMessage = () => {
       const response = await tenantSendAPI.sendAsUser(payload);
 
       // Le backend répond immédiatement avec 1..N messages en statut "queued".
-      // On les ajoute au suivi — leur statut réel arrivera par Socket.io.
+      // On les ajoute au suivi - leur statut réel arrivera par Socket.io.
       const newlyTracked = {};
       for (const m of response.messages || []) {
         newlyTracked[m.messageId] = { to: m.to, status: 'queued' };

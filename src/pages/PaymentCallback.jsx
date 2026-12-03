@@ -1,5 +1,5 @@
 /**
- * PaymentCallback.jsx — Page de retour après paiement FedaPay.
+ * PaymentCallback.jsx - Page de retour après paiement FedaPay.
  *
  * FedaPay redirige le navigateur vers /payment/callback?paymentId=<id>
  * après que l'utilisateur a complété le paiement (dans un nouvel onglet).

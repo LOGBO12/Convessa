@@ -1,5 +1,5 @@
 /**
- * SessionContext — Partage la session WhatsApp de l'utilisateur
+ * SessionContext - Partage la session WhatsApp de l'utilisateur
  * dans toute l'application via un seul appel API.
  */
 
@@ -29,7 +29,7 @@ export function SessionProvider({ children }) {
     }
     try {
       setLoading(true);
-      // IMPORTANT — on ne doit JAMAIS récupérer la liste globale des tenants
+      // IMPORTANT - on ne doit JAMAIS récupérer la liste globale des tenants
       // depuis le frontend (fuite entre comptes). Le backend résout "moi"
       // lui-même à partir du token Firebase vérifié (GET /tenants/me).
       const response = await tenantsAPI.getMe();

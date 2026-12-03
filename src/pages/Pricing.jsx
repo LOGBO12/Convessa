@@ -1,5 +1,5 @@
 /**
- * Pricing.jsx — Page des plans d'abonnement Convessa.
+ * Pricing.jsx - Page des plans d'abonnement Convessa.
  *
  * Flux complet :
  *   1. Chargement des plans depuis /api/v1/plans
@@ -104,7 +104,7 @@ export default function Pricing() {
       .finally(() => setLoading(false));
   }, []);
 
-  // ── Socket — abonnement activé ───────────────────────────────────────────────
+  // ── Socket - abonnement activé ───────────────────────────────────────────────
 
   useEffect(() => {
     connectSocket();
@@ -159,7 +159,7 @@ export default function Pricing() {
             setPaymentResult({ success: false, message: t('pricingPage.paymentFailed') });
             setFedaModal(null);
           } else if (attempts > 30) {
-            // Timeout 5min — on arrête de poller
+            // Timeout 5min - on arrête de poller
             stopPolling();
           }
         }
@@ -180,7 +180,7 @@ export default function Pricing() {
 
       // Mémoriser le tenantId pour filtrer les events socket
       // (récupéré depuis le contexte session si dispo)
-      // On laisse null — le filtre socket accepte null comme "tous"
+      // On laisse null - le filtre socket accepte null comme "tous"
 
       if (gateway === 'fedapay') {
         setGatewayModal(null);
@@ -205,7 +205,7 @@ export default function Pricing() {
     }
   }, [startPolling]);
 
-  // ── KKiaPay — ouvrir le widget après chargement SDK ─────────────────────────
+  // ── KKiaPay - ouvrir le widget après chargement SDK ─────────────────────────
 
   useEffect(() => {
     if (!kkiaModal) return;
@@ -499,7 +499,7 @@ export default function Pricing() {
                 <div>
                   <h2 className="text-lg font-bold text-white">{t('pricingPage.chooseGateway')}</h2>
                   <p className="text-primary-200 text-sm mt-0.5">
-                    {gatewayModal.plan.name} — {formatPrice(gatewayModal.plan.price, t)}
+                    {gatewayModal.plan.name} - {formatPrice(gatewayModal.plan.price, t)}
                   </p>
                 </div>
                 <button
@@ -637,7 +637,7 @@ export default function Pricing() {
         )}
       </AnimatePresence>
 
-      {/* ── Modal KKiaPay — message d'attente (le widget s'ouvre en overlay) ─── */}
+      {/* ── Modal KKiaPay - message d'attente (le widget s'ouvre en overlay) ─── */}
       <AnimatePresence>
         {kkiaModal && (
           <motion.div

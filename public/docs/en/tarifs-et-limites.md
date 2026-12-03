@@ -26,7 +26,7 @@ Each account comes with an included message quota depending on the subscribed pl
 2. Go to the **Sessions** or **My Account** tab.
 3. You will find your indicator for **sent messages** and **remaining messages** for the current billing period.
 
-Tip: The AI chatbot assistant can also tell you your remaining quota in real time — just ask it directly.
+Tip: The AI chatbot assistant can also tell you your remaining quota in real time - just ask it directly.
 
 ### What Happens When You Exceed Your Quota?
 
@@ -38,7 +38,7 @@ To top up your messages, go to the **Pricing & Plans** section in the dashboard 
 
 ## Payment Methods
 
-Accepted payment methods are displayed during the subscription process in the app. Your subscription is activated immediately upon payment confirmation — no manual intervention is required.
+Accepted payment methods are displayed during the subscription process in the app. Your subscription is activated immediately upon payment confirmation - no manual intervention is required.
 
 ---
 

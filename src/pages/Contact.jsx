@@ -1,5 +1,5 @@
 /**
- * Contact.jsx — Page de contact Convessa.
+ * Contact.jsx - Page de contact Convessa.
  * Permet d'envoyer un message qui notifie l'admin via WhatsApp.
  */
 

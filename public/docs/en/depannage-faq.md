@@ -17,7 +17,7 @@ Here you will find answers to the most common questions and solutions to frequen
 
 - Your smartphone must remain connected to a stable internet network (Wi-Fi or 4G/5G). Convessa relies on WhatsApp's official linked devices technology.
 - On Android, disable battery optimization for WhatsApp to prevent the OS from closing the app in the background.
-- Never disconnect the **Convessa / Linked Device** session from the mobile WhatsApp app — always manage the connection from the **Sessions** tab in your dashboard.
+- Never disconnect the **Convessa / Linked Device** session from the mobile WhatsApp app - always manage the connection from the **Sessions** tab in your dashboard.
 
 ### Where is my API key?
 
@@ -53,7 +53,7 @@ Yes. CONVESSA works equally well with a standard WhatsApp account or a WhatsApp 
 
 ### Recipient does not receive messages
 
-- Ensure the number is entered in international format without spaces or `+` — examples: `33612345678` (France), `2250700000000` (Ivory Coast), `22961000000` (Benin).
+- Ensure the number is entered in international format without spaces or `+` - examples: `33612345678` (France), `2250700000000` (Ivory Coast), `22961000000` (Benin).
 - Verify that the recipient has an active WhatsApp account on that number.
 
 ---

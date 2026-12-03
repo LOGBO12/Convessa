@@ -1,5 +1,5 @@
 /**
- * deviceFingerprint.js — Collecte d'empreinte stable au niveau machine.
+ * deviceFingerprint.js - Collecte d'empreinte stable au niveau machine.
  *
  * Objectif : identifier le même PC même si l'utilisateur change de navigateur.
  * On combine des signaux stables (GPU, écran, timezone, platform) qui ne
@@ -69,31 +69,31 @@ function getMachineSignals() {
   const screen = window.screen;
 
   return {
-    // Écran — identique entre navigateurs
+    // Écran - identique entre navigateurs
     screenWidth:       screen.width,
     screenHeight:      screen.height,
     screenDepth:       screen.colorDepth,
     devicePixelRatio:  window.devicePixelRatio,
 
-    // Timezone — identique sur la même machine
+    // Timezone - identique sur la même machine
     timezone:          Intl.DateTimeFormat().resolvedOptions().timeZone,
     timezoneOffset:    new Date().getTimezoneOffset(),
 
-    // Plateforme OS — identique entre navigateurs
+    // Plateforme OS - identique entre navigateurs
     platform:          nav.platform || '',
     oscpu:             nav.oscpu || '',
     hardwareConcurrency: nav.hardwareConcurrency || 0,
     deviceMemory:      nav.deviceMemory || 0,
 
-    // Langue système — identique entre navigateurs
+    // Langue système - identique entre navigateurs
     language:          nav.language || '',
     languages:         nav.languages?.join(',') || '',
 
-    // GPU fingerprint — très stable
+    // GPU fingerprint - très stable
     webgl:             getWebGLFingerprint(),
     canvas:            getCanvasFingerprint(),
 
-    // Touch — identique
+    // Touch - identique
     maxTouchPoints:    nav.maxTouchPoints || 0,
   };
 }
@@ -124,7 +124,7 @@ async function hashSignals(signals) {
 }
 
 /**
- * Point d'entrée principal — retourne un objet à envoyer au backend.
+ * Point d'entrée principal - retourne un objet à envoyer au backend.
  *
  * @returns {Promise<{ machineHash: string, signals: object }>}
  *   machineHash : empreinte stable de la machine (hex 64 chars)

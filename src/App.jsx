@@ -112,7 +112,7 @@ function App() {
             }
           />
 
-          {/* Pricing — plans d'abonnement */}
+          {/* Pricing - plans d'abonnement */}
           <Route
             path="/pricing"
             element={
@@ -129,7 +129,7 @@ function App() {
           {/* Callback paiement FedaPay */}
           <Route path="/payment/callback" element={<PaymentCallback />} />
 
-          {/* Logs — historique des messages */}
+          {/* Logs - historique des messages */}
           <Route
             path="/logs"
             element={
@@ -147,7 +147,7 @@ function App() {
             }
           />
 
-          {/* Webhook — configuration */}
+          {/* Webhook - configuration */}
           <Route
             path="/webhook"
             element={
@@ -188,7 +188,7 @@ function App() {
             }
           />
         </Routes>
-        {/* ChatWidget — flottant, rendu uniquement si connecté, isolé du reste */}
+        {/* ChatWidget - flottant, rendu uniquement si connecté, isolé du reste */}
         <ChatWidget />
       </div>
       </SessionProvider>

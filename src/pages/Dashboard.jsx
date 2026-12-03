@@ -74,7 +74,7 @@ const Dashboard = () => {
   };
 
   const getPlanLabel = () => {
-    if (!userSession) return '—';
+    if (!userSession) return '-';
     if (usageType === 'unlimited') return t('dashboardPage.unlimited');
     if (usageType === 'duration' && expiresAt) {
       const remaining = Math.ceil((expiresAt.getTime() - Date.now()) / (1000 * 60 * 60 * 24));
@@ -84,7 +84,7 @@ const Dashboard = () => {
     if (usageType === 'requests' && messagesLimit !== null) {
       return t('dashboardPage.msgRemaining', { count: messagesLimit - messagesSent, formattedCount: (messagesLimit - messagesSent).toLocaleString() });
     }
-    return '—';
+    return '-';
   };
 
   const isExpired = () => {
@@ -348,7 +348,7 @@ const Dashboard = () => {
                       <TrendingUp size={17} className="text-whatsapp-dark" />
                       <p className="text-sm text-gray-500">{t('dashboardPage.successRate')}</p>
                     </div>
-                    <p className="text-2xl font-bold text-gray-900">—</p>
+                    <p className="text-2xl font-bold text-gray-900">-</p>
                   </div>
 
                   <div className="rounded-xl border border-gray-100 bg-gray-50 p-4">

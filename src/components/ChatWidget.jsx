@@ -1,5 +1,5 @@
 /**
- * ChatWidget.jsx — Widget de chat flottant, affiché en permanence dès que
+ * ChatWidget.jsx - Widget de chat flottant, affiché en permanence dès que
  * l'utilisateur est connecté (useAuth). Le service chatbot peut être :
  *   - Disponible (point de statut vert) : toutes les fonctionnalités actives.
  *   - En mode limité (point de statut ambre) : les réponses FAQ (100% côté
@@ -113,7 +113,7 @@ function detectIntent(text) {
 
 // Backoff des nouvelles tentatives automatiques (mode limité, panneau ouvert) :
 // 15s, 30s, 60s, 60s puis arrêt (4 essais). Constante module-level pour une
-// référence stable — évite de la recréer (et donc de redéclencher l'effet
+// référence stable - évite de la recréer (et donc de redéclencher l'effet
 // qui l'utilise) à chaque rendu.
 const RETRY_DELAYS = [15, 30, 60, 60];
 
@@ -168,7 +168,7 @@ function ChatWidgetInner() {
 
   // ── Disponibilité du service (sans polling en arrière-plan) ────────────────
   // Optimiste par défaut (true) pour ne pas afficher un flash ambre avant la
-  // toute première vérification — corrigé en un instant si c'est faux.
+  // toute première vérification - corrigé en un instant si c'est faux.
   // Revérifié : au montage, à l'ouverture du panneau, et après chaque
   // tentative réelle d'appel réseau (piggyback sur l'usage normal plutôt
   // qu'un ping dédié qui tournerait pour rien en arrière-plan).
@@ -209,7 +209,7 @@ function ChatWidgetInner() {
   // 60s), et s'arrête après 4 essais pour ne pas marteler un service qui a
   // une vraie panne longue sur un onglet resté ouvert. Passé ce point, le
   // comportement de base reprend (revérification à la prochaine vraie
-  // interaction) — jamais de retour au polling permanent.
+  // interaction) - jamais de retour au polling permanent.
   const retryAttemptRef = useRef(0);
   const wasLimitedRef = useRef(false);
 
@@ -232,7 +232,7 @@ function ChatWidgetInner() {
       wasLimitedRef.current = false;
       setMessages(prev => [
         ...prev,
-        { role: 'bot', text: t('chatbot.recovered', "C'est revenu — vous pouvez reposer votre question.") }
+        { role: 'bot', text: t('chatbot.recovered', "C'est revenu - vous pouvez reposer votre question.") }
       ]);
     }
   }, [available, t]);
@@ -422,7 +422,7 @@ function ChatWidgetInner() {
       { role: 'bot', text: '' }
     ]);
 
-    // Mode limité connu : inutile de tenter un appel voué à l'échec — on
+    // Mode limité connu : inutile de tenter un appel voué à l'échec - on
     // répond tout de suite avec un message clair, et on invite vers ce qui
     // marche déjà (les suggestions FAQ, 100% locales).
     if (!available) {
@@ -575,7 +575,7 @@ function ChatWidgetInner() {
 
     if (!text) return null;
     // Couvre les deux fautes explicitement mentionnées côté prompt système
-    // (Convassa ET Convaza) — l'ancien filtre ne couvrait que la première.
+    // (Convassa ET Convaza) - l'ancien filtre ne couvrait que la première.
     const fixedText = text.replace(/Conv(?:assa|aza)/gi, 'Convessa');
 
     const lines = fixedText.split('\n');
@@ -945,7 +945,7 @@ function ChatWidgetInner() {
           }}
           className={`relative flex h-14 w-14 items-center justify-center rounded-2xl rounded-br-xs bg-primary-500 text-white shadow-xl hover:bg-primary-600 hover:shadow-2xl hover:scale-105 active:scale-95 transition-all duration-200 ${justRecovered ? 'animate-bounce' : ''}`}
           aria-label={available ? t('chatbot.title') : t('chatbot.titleLimited', `${t('chatbot.title')} (mode limité)`)}
-          title={available ? undefined : t('chatbot.titleLimited', 'Réponses personnalisées temporairement indisponibles — FAQ toujours accessible')}
+          title={available ? undefined : t('chatbot.titleLimited', 'Réponses personnalisées temporairement indisponibles - FAQ toujours accessible')}
         >
           {!open && hasUnread && (
             <span className="absolute -top-1.5 -right-1.5 flex h-4 w-4 z-20">
@@ -957,7 +957,7 @@ function ChatWidgetInner() {
           {/* Point de statut (disjoint du badge "nouveau message" ci-dessus,
               coin opposé, pour ne jamais créer d'ambiguïté). Vert = toutes
               les fonctionnalités actives. Ambre = FAQ seulement, le LLM est
-              temporairement indisponible — pas "rouge = en panne", puisque
+              temporairement indisponible - pas "rouge = en panne", puisque
               le widget répond quand même à beaucoup de questions. */}
           <span
             className={`absolute -bottom-1 -right-1 h-3.5 w-3.5 rounded-full border-2 border-white z-20 transition-colors duration-500 ${available ? 'bg-emerald-500' : 'bg-amber-500'}`}

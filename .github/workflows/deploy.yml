@@ -1,4 +1,4 @@
-name: 🚀 Deploy Frontend — VPS
+name: 🚀 Deploy Frontend - VPS
 
 on:
   push:
@@ -22,7 +22,7 @@ jobs:
           script: |
             set -e
             echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
-            echo "🔄 Deploy Frontend — $(date '+%Y-%m-%d %H:%M:%S')"
+            echo "🔄 Deploy Frontend - $(date '+%Y-%m-%d %H:%M:%S')"
             echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
 
             cd /var/www/convessa/frontend
@@ -41,7 +41,7 @@ jobs:
             if docker ps | grep -q convessa_frontend; then
               echo "✅ Frontend opérationnel !"
             else
-              echo "❌ Frontend en échec — voir logs :"
+              echo "❌ Frontend en échec - voir logs :"
               docker logs convessa_frontend --tail 20
               exit 1
             fi

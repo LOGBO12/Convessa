@@ -16,7 +16,7 @@ Aucun SDK propriétaire à installer. Un header, un endpoint, un JSON.
 
 Chaque compte Convessa est lié à un numéro WhatsApp que vous connectez en scannant un QR code depuis votre tableau de bord. Ce numéro devient l'expéditeur de tous vos messages. Votre clé API identifie cette session de façon unique.
 
-Tous les endpoints d'envoi utilisent le header `X-Api-Key`. L'expéditeur est automatiquement déduit de votre clé — vous n'avez pas à le préciser.
+Tous les endpoints d'envoi utilisent le header `X-Api-Key`. L'expéditeur est automatiquement déduit de votre clé - vous n'avez pas à le préciser.
 
 ## Avant de commencer
 

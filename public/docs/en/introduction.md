@@ -16,7 +16,7 @@ No proprietary SDK to install. One header, one endpoint, one JSON payload.
 
 Each Convessa account is linked to a WhatsApp number that you connect by scanning a QR code from your dashboard. This number becomes the sender for all your messages. Your API key uniquely identifies this session.
 
-All sending endpoints use the `X-Api-Key` header. The sender is automatically deduced from your key — you don't need to specify it.
+All sending endpoints use the `X-Api-Key` header. The sender is automatically deduced from your key - you don't need to specify it.
 
 ## Before you start
 

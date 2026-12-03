@@ -3,7 +3,7 @@
  *
  * L'URL du serveur Socket.io vient de VITE_SOCKET_URL (fichier .env, voir
  * .env.example). En dev, si la variable n'est pas définie, on retombe sur
- * l'origine courante du navigateur avec le port backend par défaut — mais
+ * l'origine courante du navigateur avec le port backend par défaut - mais
  * en production, VITE_SOCKET_URL DOIT être défini avec le vrai domaine
  * déployé (ex: https://api.convessa.com), sinon la connexion temps réel
  * échoue silencieusement (le navigateur ne peut pas joindre 127.0.0.1 du
@@ -82,7 +82,7 @@ export function onTenantError(callback) {
 
 /**
  * Statut final d'un message envoyé via /api/v1/send (sent | failed).
- * C'est la source de vérité pour savoir si un message est réellement parti —
+ * C'est la source de vérité pour savoir si un message est réellement parti -
  * la réponse HTTP de POST /send n'est qu'un accusé de réception ("queued").
  */
 export function onMessageStatus(callback) {

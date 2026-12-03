@@ -44,7 +44,7 @@ La clave API está vinculada a tu suscripción activa. Según el plan elegido, e
 
 ## Renovar o revocar
 
-- **Renovar**: suscríbete a un nuevo plan desde la sección **Precios** — se te asigna una nueva clave de inmediato.
+- **Renovar**: suscríbete a un nuevo plan desde la sección **Precios** - se te asigna una nueva clave de inmediato.
 - **Revocar**: desde la sección **Sesiones**, desconecta tu sesión. Esto invalida inmediatamente la clave asociada.
 
 En caso de sospecha de compromiso, desconecta tu sesión sin demora.
