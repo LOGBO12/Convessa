@@ -229,6 +229,16 @@ export const tenantsAPI = {
   },
 
   /**
+   * Historique des appels webhook sortants.
+   */
+  getWebhookLogs: async (limit = 50) => {
+    return fetchAPI(`/tenants/me/webhook/logs?limit=${limit}`, {
+      method: 'GET',
+      requiresAuth: true,
+    });
+  },
+
+  /**
    * Mettre à jour l'URL du webhook (null pour désactiver).
    */
   updateWebhook: async (webhookUrl) => {
