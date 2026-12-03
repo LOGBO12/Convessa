@@ -56,9 +56,11 @@ Utilisez le `groupId` (UUID retourné par `POST /api/v1/groups`) à la place d'u
 }
 ```
 
-## Messages avec boutons d'action
+## Messages avec menu interactif
 
-Les messages interactifs permettent d'afficher jusqu'à **3 boutons cliquables** sous votre message. Quand un contact clique un bouton, vous recevez un événement `button.clicked` via webhook.
+Les messages interactifs affichent un bouton **"Voir les options"** qui ouvre un menu déroulant. Quand un contact sélectionne une option, vous recevez un événement `button.clicked` via webhook.
+
+> **Note** : Convessa utilise le format `listMessage` (menu déroulant WhatsApp), qui fonctionne sur tous les clients. L'ancien format à boutons en ligne (`buttonsMessage`) est bloqué par WhatsApp sur les comptes non-Business officiels depuis 2023.
 
 ```
 POST /api/v1/send
@@ -72,9 +74,9 @@ X-Api-Key: pk_convessa_...
     "body": "Votre commande #1234 est prête. Que souhaitez-vous faire ?",
     "footer": "Service client Convessa",
     "buttons": [
-      { "id": "confirm", "text": "✅ Confirmer la livraison" },
-      { "id": "reschedule", "text": "📅 Reprogrammer" },
-      { "id": "cancel", "text": "❌ Annuler" }
+      { "id": "confirm",    "text": "Confirmer la livraison" },
+      { "id": "reschedule", "text": "Reprogrammer" },
+      { "id": "cancel",     "text": "Annuler" }
     ]
   }
 }
@@ -84,13 +86,11 @@ X-Api-Key: pk_convessa_...
 
 | Champ | Type | Requis | Description |
 |---|---|---|---|
-| `body` | string | Oui | Texte principal du message (max 1024 caractères) |
-| `footer` | string | Non | Texte secondaire en bas du message (max 60 caractères) |
-| `buttons` | array | Oui | Liste des boutons (1 à 3 maximum) |
-| `buttons[].id` | string | Oui | Identifiant unique du bouton (retourné dans le webhook) |
-| `buttons[].text` | string | Oui | Texte affiché sur le bouton (max 20 caractères) |
-
-> **Important** - Maximum **3 boutons** par message. Limite imposée par WhatsApp.
+| `body` | string | Oui | Texte principal du message |
+| `footer` | string | Non | Texte secondaire en bas du message |
+| `buttons` | array | Oui | Liste des options (1 à 10 maximum) |
+| `buttons[].id` | string | Oui | Identifiant unique de l'option (retourné dans le webhook) |
+| `buttons[].text` | string | Oui | Texte affiché dans le menu |
 
 ### Réponse
 
@@ -102,9 +102,9 @@ X-Api-Key: pk_convessa_...
 }
 ```
 
-### Recevoir les clics via webhook
+### Recevoir les sélections via webhook
 
-Quand un contact clique sur un bouton, Convessa envoie un événement `button.clicked` à vos webhooks configurés avec l'événement `button.clicked` activé :
+Quand un contact sélectionne une option dans le menu, Convessa envoie un événement `button.clicked` à vos webhooks configurés :
 
 ```json
 {
@@ -112,7 +112,7 @@ Quand un contact clique sur un bouton, Convessa envoie un événement `button.cl
   "tenantId": "votre-tenant-id",
   "from": "229xxxxxxxxx@s.whatsapp.net",
   "buttonId": "confirm",
-  "buttonText": "✅ Confirmer la livraison",
+  "buttonText": "Confirmer la livraison",
   "messageId": "3EB0xxxxxxxxxxxx",
   "timestamp": "2026-07-25T10:05:00.000Z"
 }
@@ -123,7 +123,7 @@ Utilisez `buttonId` pour identifier quelle action déclencher dans votre applica
 ### Exemple complet Node.js
 
 ```javascript
-// 1. Envoyer un message avec boutons
+// 1. Envoyer un message avec menu interactif
 const response = await fetch('https://convessa.epac-uac-optica-chapter.bj/api/v1/send', {
   method: 'POST',
   headers: {
@@ -134,10 +134,10 @@ const response = await fetch('https://convessa.epac-uac-optica-chapter.bj/api/v1
     to: '22990000000',
     buttons: {
       body: 'Confirmez-vous votre rendez-vous de demain à 10h ?',
-      footer: 'Répondez en cliquant sur un bouton',
+      footer: 'Répondez en sélectionnant une option',
       buttons: [
-        { id: 'oui', text: '✅ Oui, confirmé' },
-        { id: 'non', text: '❌ Non, annuler' },
+        { id: 'oui', text: 'Oui, confirmé' },
+        { id: 'non', text: 'Non, annuler' },
       ],
     },
   }),
@@ -174,9 +174,9 @@ response = requests.post(
             'body': 'Évaluez notre service',
             'footer': 'Votre avis compte',
             'buttons': [
-                {'id': 'excellent', 'text': '⭐⭐⭐ Excellent'},
-                {'id': 'moyen',     'text': '⭐⭐ Moyen'},
-                {'id': 'mauvais',   'text': '⭐ À améliorer'},
+                {'id': 'excellent', 'text': 'Excellent'},
+                {'id': 'moyen',     'text': 'Moyen'},
+                {'id': 'mauvais',   'text': 'À améliorer'},
             ],
         },
     },
